@@ -8,11 +8,15 @@ import { HiOutlineDocumentText } from "react-icons/hi";
 import HomeBannerIconButton from "./HomeBannerIconButton";
 import HomeNext from "../components/HomeNext";
 import HomeBannerCarousel from "./HomeBannerCarousel";
-import { PiPencilSimpleBold } from "react-icons/pi";
+import { PiImageSquareBold, PiPencilSimpleBold } from "react-icons/pi";
+import { context } from "../main";
+import { useContext } from "react";
 
 export type HomeBannerProps = { onNext?: () => void };
 
 export default function HomeBanner({ onNext }: HomeBannerProps) {
+  const { mobile } = useContext(context);
+
   return (
     <div className="h-dvh flex flex-col items-center justify-center">
       <Title title="jeef" className="mb-10" />
@@ -55,27 +59,42 @@ export default function HomeBanner({ onNext }: HomeBannerProps) {
           ]}
         />
       </motion.p>
-      <div className="mt-5 flex flex-row items-center justify-center gap-4">
+      <div
+        className={`mt-5 grid ${mobile ? "grid-cols-2" : "grid-cols-3"} gap-4`}
+      >
         <HomeBannerIconButton
+          label="Email"
           delay={0.75}
           href="mailto:jeffrey.fanjf@gmail.com"
         >
           <FiMail />
         </HomeBannerIconButton>
         <HomeBannerIconButton
+          label="LinkedIn"
           delay={0.85}
           href="https://www.linkedin.com/in/jeffrey-fan-5b4769284/"
         >
           <RiLinkedinLine />
         </HomeBannerIconButton>
-        <HomeBannerIconButton delay={0.95} href="https://github.com/12Jeef">
+        <HomeBannerIconButton
+          label="GitHub"
+          delay={0.95}
+          href="https://github.com/12Jeef"
+        >
           <LuGithub />
         </HomeBannerIconButton>
-        <HomeBannerIconButton delay={1.05} href="./portfolio.pdf">
+        <HomeBannerIconButton
+          label="Portfolio"
+          delay={1.05}
+          href="./portfolio.pdf"
+        >
           <HiOutlineDocumentText />
         </HomeBannerIconButton>
-        <HomeBannerIconButton delay={1.15} href="./#/blog">
+        <HomeBannerIconButton label="Blog" delay={1.15} href="./#/blog">
           <PiPencilSimpleBold />
+        </HomeBannerIconButton>
+        <HomeBannerIconButton label="Gallery" delay={1.25} href="./gallery">
+          <PiImageSquareBold />
         </HomeBannerIconButton>
       </div>
       <HomeNext className="mt-16 -mb-16" onClick={onNext} />

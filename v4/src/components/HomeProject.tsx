@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { defaultMotionSpring } from "../features/jiggle";
-import { createContext, useContext, useState } from "react";
+import { createContext, Fragment, useContext, useState } from "react";
 import { context } from "../main";
 
 export type ProjectContext = {
@@ -74,12 +74,10 @@ export default function HomeProject({
           </h1>
           <h2 className="text-md text-a1">
             {role.map((r, index) => (
-              <>
+              <Fragment key={index}>
                 {index > 0 && <span className="inline-block mx-2">|</span>}
-                <span key={index} className="italic">
-                  {r}
-                </span>
-              </>
+                <span className="italic">{r}</span>
+              </Fragment>
             ))}
           </h2>
           {bullets.length > 0 && (
@@ -119,12 +117,10 @@ export default function HomeProject({
               }}
             >
               {links.map((link, index) => (
-                <>
+                <Fragment key={index}>
                   {index > 0 && <span className="inline-block">|</span>}
-                  <a key={index} href={link.href}>
-                    {link.name}
-                  </a>
-                </>
+                  <a href={link.href}>{link.name}</a>
+                </Fragment>
               ))}
             </motion.h2>
           )}

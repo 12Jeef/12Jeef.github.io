@@ -3,12 +3,14 @@ import type { HTMLAttributes } from "react";
 import { defaultMotionSpring } from "../features/jiggle";
 
 export type HomeBannerIconButtonProps = {
+  label: string;
   delay?: number;
   href: string;
 } & HTMLAttributes<HTMLButtonElement> &
   MotionNodeOptions;
 
 export default function HomeBannerIconButton({
+  label,
   children,
   delay = 0,
   href,
@@ -26,13 +28,16 @@ export default function HomeBannerIconButton({
           y: "0%",
           transition: defaultMotionSpring({ delay }),
         }}
-        className={`text-[1.25rem] text-a1 hover:text-fg1 ${className}`}
+        className={`flex flex-row items-center justify-start gap-2 text-[1.25rem] text-a1 hover:text-fg1 ${className}`}
         style={{
           transition: "color 0.3s",
         }}
         {...props}
       >
         {children}
+        <span className="text-xs uppercase tracking-widest font-bold">
+          {label}
+        </span>
       </motion.button>
     </a>
   );
