@@ -18,9 +18,9 @@ export default function HomeBannerIconButton({
   ...props
 }: HomeBannerIconButtonProps) {
   return (
-    <a href={href} className="group relative">
+    <a href={href} className="group relative mx-2">
       <motion.button
-        initial={{ scale: 0.75, opacity: 0, x: "-50%", y: "-50%" }}
+        initial={{ scale: 0.75, opacity: 0, x: "-25%", y: "-50%" }}
         animate={{
           scale: 1,
           opacity: 1,

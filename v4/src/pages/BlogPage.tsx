@@ -26,8 +26,10 @@ export default function BlogPage({}: BlogPageProps) {
       <Background
         background="var(--color-mg)"
         logo={false}
+        type="solid"
         className="opacity-20"
       />
+      <Background logo={false} type="outline" className="opacity-10" />
       <div className="max-w-[40rem] w-full flex flex-col items-stretch justify-start gap-2">
         {postName == null &&
           [...posts]

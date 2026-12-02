@@ -38,8 +38,10 @@ export default function HomePage({}: HomePageProps) {
     <Page setElem={setElem} innerClassName="bg-bg1 z-1">
       <Background
         background="radial-gradient(ellipse 50vw 50vh at 50vw 50vh, var(--color-a1) 0%, var(--color-mg) 100%)"
+        type="solid"
         className="-z-1 opacity-20"
       />
+      <Background type="outline" className="-z-1 opacity-10" />
       <HomeBanner
         onNext={() => {
           if (!elem) return;

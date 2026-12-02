@@ -1,6 +1,18 @@
 import { useContext, useEffect, useRef, type HTMLAttributes } from "react";
 import { context } from "../main";
 
+const randomGenerated: number[] = [];
+const createRandom = () => {
+  let i = 0;
+  return () => {
+    if (i < randomGenerated.length) return randomGenerated[i++];
+    const r = Math.random();
+    randomGenerated.push(r);
+    i++;
+    return r;
+  };
+};
+
 type Ball = {
   x: number;
   y: number;
@@ -24,6 +36,8 @@ function BackgroundContent({ logo }: { logo: boolean }) {
     if (!parent) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
+
+    const random = createRandom();
 
     const onResize = () => {
       canvas.width = parent.clientWidth;
@@ -60,7 +74,7 @@ function BackgroundContent({ logo }: { logo: boolean }) {
               (0.5 - 0.75) *
                 Math.pow(balls.length / (mouseRadii.length - 1), 1 / 1e3)) *
             (balls.length % 2 === 0 ? 1 : 0.75),
-          t: Math.random(),
+          t: random(),
         });
     if (logo)
       for (const r of logoRadii)
@@ -72,7 +86,7 @@ function BackgroundContent({ logo }: { logo: boolean }) {
           radius: r,
           following: "logo",
           a: 0.25,
-          t: Math.random(),
+          t: random(),
         });
     const scale = mobile ? 0.75 : 1;
     for (const ball of balls) ball.radius *= scale;
@@ -182,17 +196,32 @@ function BackgroundContent({ logo }: { logo: boolean }) {
     };
   }, [logo, canvasRef, mobile]);
 
-  return <canvas ref={canvasRef}></canvas>;
+  return (
+    <div className="absolute top-0 bottom-0 left-0 right-0 blur-[15px] bg-black">
+      <canvas ref={canvasRef}></canvas>
+    </div>
+  );
+}
+
+function Layer({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
+  return (
+    <div
+      className={`absolute top-0 bottom-0 left-0 right-0 ${className}`}
+      {...props}
+    />
+  );
 }
 
 export type BackgroundProps = {
-  background: string;
+  background?: string;
   logo?: boolean;
+  type?: "solid" | "outline" | "both";
 } & HTMLAttributes<HTMLDivElement>;
 
 export default function Background({
-  background,
+  background = "",
   logo = true,
+  type = "both",
   className = "",
   ...props
 }: BackgroundProps) {
@@ -202,25 +231,62 @@ export default function Background({
       style={{ mixBlendMode: "lighten" }}
       {...props}
     >
-      <div
-        className="absolute top-[-100px] bottom-[-100px] left-[-100px] right-[-100px]"
-        style={{ background }}
-      >
-        <div
-          className="absolute top-0 bottom-0 left-0 right-0"
-          style={{ mixBlendMode: "multiply" }}
-        >
-          <div
-            className="absolute top-0 bottom-0 left-0 right-0"
+      <div className="absolute top-[-100px] bottom-[-100px] left-[-100px] right-[-100px]">
+        {(type === "both" || type === "solid") && (
+          <Layer
             style={{
-              filter: "contrast(12000%)",
+              background,
+              mixBlendMode: "lighten",
             }}
           >
-            <div className="absolute top-0 bottom-0 left-0 right-0 blur-[15px] bg-black">
+            <Layer
+              style={{
+                filter: "contrast(12000%)",
+                mixBlendMode: "multiply",
+              }}
+            >
               <BackgroundContent logo={logo} />
-            </div>
-          </div>
-        </div>
+            </Layer>
+          </Layer>
+        )}
+        {(type === "both" || type === "outline") && (
+          <Layer
+            style={{
+              background: "var(--color-a1)",
+              mixBlendMode: "lighten",
+            }}
+          >
+            <Layer
+              style={{
+                mixBlendMode: "multiply",
+              }}
+            >
+              <Layer
+                style={{
+                  filter: "blur(30px)",
+                  mixBlendMode: "lighten",
+                }}
+              >
+                <Layer
+                  style={{
+                    filter: "contrast(12000%) invert(1)",
+                    mixBlendMode: "lighten",
+                  }}
+                >
+                  <BackgroundContent logo={logo} />
+                </Layer>
+              </Layer>
+              <Layer
+                style={{
+                  filter: "contrast(12000%)",
+                  mixBlendMode: "multiply",
+                }}
+              >
+                <BackgroundContent logo={logo} />
+              </Layer>
+            </Layer>
+          </Layer>
+        )}
       </div>
     </div>
   );
