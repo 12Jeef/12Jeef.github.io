@@ -9,6 +9,8 @@ import ReactionTrajFinder from "../components/projects/ReactionTrajFinder";
 import Robotics from "../components/projects/Robotics";
 import BiotechSB from "../components/projects/BiotechSB";
 import Merge from "../components/projects/Merge";
+import TrajOpt from "../components/projects/TrajOpt";
+import Connectome from "../components/projects/Connectome";
 
 export type HomePageProps = {};
 
@@ -48,10 +50,12 @@ export default function HomePage({}: HomePageProps) {
           elem.scrollTo({ top: window.innerHeight, behavior: "smooth" });
         }}
       />
-      <LuxCM5 />
+      <Connectome />
+      <TrajOpt />
       <EEG />
-      <ReactionTrajFinder />
+      <LuxCM5 />
       <Robotics />
+      <ReactionTrajFinder />
       <BiotechSB />
       <Merge />
       {mobile && <div className="min-h-[30rem]"></div>}
